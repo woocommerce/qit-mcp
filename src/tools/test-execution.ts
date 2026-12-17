@@ -99,7 +99,7 @@ export const testExecutionTools = {
         .optional()
         .describe("Docker volumes to mount (host:container format)"),
       env_vars: z
-        .record(z.string())
+        .record(z.string(), z.string())
         .optional()
         .describe("Environment variables to set (key-value pairs)"),
       object_cache: z
