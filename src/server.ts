@@ -4,7 +4,7 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import { allTools, ToolName } from "./tools/index.js";
 import { detectQitCli, getQitCliNotFoundError } from "./cli/detector.js";
 
@@ -31,7 +31,7 @@ export function createServer() {
       description: cliInfo
         ? tool.description
         : `${tool.description}\n\n⚠️ QIT CLI not detected. ${getQitCliNotFoundError()}`,
-      inputSchema: zodToJsonSchema(tool.inputSchema),
+      inputSchema: z.toJSONSchema(tool.inputSchema, { target: "draft-7" }),
     }));
 
     return { tools };

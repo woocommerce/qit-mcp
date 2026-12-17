@@ -51,7 +51,7 @@ export const environmentTools = {
         .optional()
         .describe("PHP extensions to enable"),
       env_vars: z
-        .record(z.string())
+        .record(z.string(), z.string())
         .optional()
         .describe("Environment variables to set (key-value pairs)"),
       object_cache: z
